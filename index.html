@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>环球算力云 / Global Compute Cloud</title>
+<style>
+:root{--bg-primary:#0c0d10;--bg-secondary:#13151a;--bg-tertiary:#1a1d25;--bg-card:#181b23;--bg-hover:#1e2230;--bor:#252830;--acc:#3b82f6;--acc-h:#2563eb;--acc-s:rgba(59,130,246,0.12);--grn:#10b981;--grn-s:rgba(16,185,129,0.12);--org:#f59e0b;--org-s:rgba(245,158,11,0.12);--red:#ef4444;--red-s:rgba(239,68,68,0.12);--pur:#8b5cf6;--pur-s:rgba(139,92,246,0.12);--tx1:#e5e7eb;--tx2:#9ca3af;--tx3:#6b7280;--sw:240px;--hh:56px;--r:6px;--rl:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg-primary);color:var(--tx1);display:flex;min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.sidebar{width:var(--sw);background:var(--bg-secondary);border-right:1px solid var(--bor);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;}
+.sidebar-logo{padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bor);height:var(--hh);}
+.sidebar-logo .logo-icon{width:28px;height:28px;background:var(--acc);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;}
+.sidebar-logo .logo-text{font-weight:600;font-size:15px;letter-spacing:-0.3px;}
+.sidebar-nav{flex:1;padding:12px 8px;overflow-y:auto;}
+.nav-section{margin-bottom:8px;}
+.nav-section-title{padding:8px 12px 4px;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--tx3);letter-spacing:.5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--r);cursor:pointer;color:var(--tx2);font-size:13.5px;transition:all .15s;border:none;background:none;width:100%;text-align:left;}
+.nav-item:hover{background:var(--bg-hover);color:var(--tx1);}
+.nav-item.active{background:var(--acc-s);color:var(--acc);font-weight:500;}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;}
+.sidebar-footer{padding:12px;border-top:1px solid var(--bor);}
+.user-info{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r);}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;}
+.user-details .user-name{font-size:13px;font-weight:500;}
+.user-details .user-email{font-size:11px;color:var(--tx3);}
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.header{height:var(--hh);background:var(--bg-primary);border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.breadcrumb{font-size:13px;color:var(--tx2);}
+.breadcrumb span{color:var(--tx1);font-weight:500;}
+.header-right{display:flex;align-items:center;gap:12px;}
+.lang-switch{display:flex;background:var(--bg-tertiary);border-radius:var(--r);padding:2px;border:1px solid var(--bor);}
+.lang-btn{padding:5px 12px;font-size:12.5px;border:none;background:none;color:var(--tx2);border-radius:4px;cursor:pointer;font-weight:500;transition:all .15s;}
+.lang-btn.active{background:var(--acc);color:#fff;}
+.content{padding:24px;flex:1;}
+.page-title{font-size:22px;font-weight:600;margin-bottom:4px;letter-spacing:-0.3px;}
+.page-desc{font-size:13.5px;color:var(--tx2);margin-bottom:24px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--bg-card);border:1px solid var(--bor);border-radius:var(--rl);padding:16px 20px;}
+.stat-card .stat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.stat-card .stat-label{font-size:12px;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px;font-weight:600;}
+.stat-card .stat-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;}
+.stat-card .stat-icon.accent{background:var(--acc-s);color:var(--acc);}
+.stat-card .stat-icon.green{background:var(--grn-s);color:var(--grn);}
+.stat-card .stat-icon.orange{background:var(--org-s);color:var(--org);}
+.stat-card .stat-icon.purple{background:var(--pur-s);color:var(--pur);}
+.stat-card .stat-icon svg{width:18px;height:18px;}
+.stat-card .stat-value{font-size:26px;font-weight:700;letter-spacing:-0.5px;}
+.stat-card .stat-change{font-size:12px;color:var(--tx3);margin-top:2px;}
+.stat-change.up{color:var(--grn);}
+.stat-change.down{color:var(--red);}
+.card{background:var(--bg-card);border:1px solid var(--bor);border-radius:var(--rl);margin-bottom:16px;}
+.card-header{padding:14px 20px;border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-size:14px;font-weight:600;}
+.btn{padding:7px 14px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
+.btn-primary{background:var(--acc);color:#fff;}
+.btn-primary:hover{background:var(--acc-h);}
+.btn-secondary{background:var(--bg-tertiary);color:var(--tx1);border:1px solid var(--bor);}
+.btn-secondary:hover{background:var(--bg-hover);}
+.btn-danger{background:var(--red-s);color:var(--red);}
+.btn-danger:hover{background:rgba(239,68,68,0.2);}
+.btn-sm{padding:4px 10px;font-size:12px;}
+.btn svg{width:14px;height:14px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:10px 20px;font-size:11px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--bor);background:var(--bg-tertiary);}
+td{padding:12px 20px;border-bottom:1px solid var(--bor);color:var(--tx2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg-hover);}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:11.5px;font-weight:500;}
+.badge-green{background:var(--grn-s);color:var(--grn);}
+.badge-orange{background:var(--org-s);color:var(--org);}
+.badge-red{background:var(--red-s);color:var(--red);}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+.chart-container{background:var(--bg-card);border:1px solid var(--bor);border-radius:var(--rl);padding:20px;}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:16px;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:200px;}
+.bar-wrapper{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar-value{font-size:11px;color:var(--tx3);}
+.bar{width:100%;background:var(--acc);border-radius:3px 3px 0 0;min-width:24px;}
+.bar-label{font-size:10px;color:var(--tx3);}
+.donut-row{display:flex;align-items:center;gap:24px;}
+.donut{width:140px;height:140px;}
+.donut svg{transform:rotate(-90deg);}
+.donut-legend{display:flex;flex-direction:column;gap:8px;}
+.donut-legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);}
+.donut-legend-dot{width:8px;height:8px;border-radius:2px;}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.info-item{background:var(--bg-tertiary);border-radius:var(--r);padding:16px;}
+.info-item .info-label{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px;font-weight:600;margin-bottom:4px;}
+.info-item .info-value{font-size:18px;font-weight:600;}
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--tx2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px;}
+.form-input,.form-select{width:100%;padding:8px 12px;background:var(--bg-tertiary);border:1px solid var(--bor);border-radius:var(--r);color:var(--tx1);font-size:13px;font-family:inherit;transition:border-color .15s;}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(59,130,246,0.15);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-hint{font-size:11px;color:var(--tx3);margin-top:4px;}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;justify-content:center;align-items:center;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--bg-secondary);border:1px solid var(--bor);border-radius:var(--rl);width:500px;max-width:90vw;max-height:80vh;overflow-y:auto;}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:15px;font-weight:600;}
+.modal-close{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--tx3);cursor:pointer;border-radius:var(--r);font-size:18px;transition:all .15s;}
+.modal-close:hover{background:var(--bg-hover);color:var(--tx1);}
+.modal-body{padding:20px;}
+.modal-footer{padding:12px 20px;border-top:1px solid var(--bor);display:flex;justify-content:flex-end;gap:8px;}
+.code-block{background:var(--bg-primary);border:1px solid var(--bor);border-radius:var(--r);padding:10px 14px;font-family:"SF Mono","Fira Code",monospace;font-size:12px;color:var(--tx2);overflow-x:auto;white-space:nowrap;}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--grn);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:13px;font-weight:500;z-index:300;opacity:0;transform:translateY(12px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.settings-section{margin-bottom:24px;}
+.settings-section-title{font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bor);text-transform:uppercase;letter-spacing:.3px;}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bor);}
+.setting-row:last-child{border-bottom:none;}
+.setting-info h4{font-size:13px;font-weight:500;margin-bottom:2px;}
+.setting-info p{font-size:12px;color:var(--tx3);}
+.toggle{width:40px;height:22px;background:var(--bor);border-radius:11px;position:relative;cursor:pointer;transition:background .2s;border:none;}
+.toggle.on{background:var(--acc);}
+.toggle::after{content:"";position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;left:2px;transition:transform .2s;}
+.toggle.on::after{transform:translateX(18px);}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="sidebar-logo"><div class="logo-icon">AI</div><div class="logo-text" id="logoT">Global Compute Cloud</div></div>
+<nav class="sidebar-nav">
+<div class="nav-section"><div class="nav-section-title" id="navMT">MAIN</div>
+<button class="nav-item active" data-page="dashboard" onclick="nav('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span id="navDB">Dashboard</span></button>
+<button class="nav-item" data-page="playground" onclick="nav('playground')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="navPG">Playground</span></button>
+<button class="nav-item" data-page="analytics" onclick="nav('analytics')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span id="navAN">Analytics</span></button>
+</div>
+<div class="nav-section"><div class="nav-section-title" id="navMGT">MANAGE</div>
+<button class="nav-item" data-page="apikeys" onclick="nav('apikeys')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="navAK">API Keys</span></button>
+<button class="nav-item" data-page="models" onclick="nav('models')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span id="navMG">Model Gateway</span></button>
+<button class="nav-item" data-page="costs" onclick="nav('costs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span id="navCC">Cost Center</span></button>
+</div>
+<div class="nav-section"><div class="nav-section-title" id="navSY">SYSTEM</div>
+<button class="nav-item" data-page="settings" onclick="nav('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span id="navSE">Settings</span></button>
+</div>
+</nav>
+<div class="sidebar-footer"><div class="user-info"><div class="user-avatar">E</div><div class="user-details"><div class="user-name">Enterprise Admin</div><div class="user-email">admin@compute.cloud</div></div></div></div>
+</aside>
+<main class="main">
+<header class="header"><div class="header-left"><div class="breadcrumb" id="breadcrumb"><span>Dashboard</span></div></div><div class="header-right"><div class="lang-switch"><button class="lang-btn active" data-lang="zh" onclick="switchLang('zh')">中文</button><button class="lang-btn" data-lang="en" onclick="switchLang('en')">English</button></div><button class="btn btn-secondary btn-sm" onclick="window.location.href='login.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span id="logoutBtn">Sign Out</span></button></div></header>
+<div class="content" id="content"></div>
+</main>
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var L='zh',curr='dashboard';
+var T={zh:{logoText:'环球算力云',navMT:'主导航',navDB:'仪表盘',navPG:'模型体验',navAN:'使用分析',navMGT:'管理',navAK:'API 密钥',navMG:'模型网关',navCC:'费用中心',navSY:'系统',navSE:'设置',logoutText:'退出登录',dashTitle:'概览',dashDesc:'监控 AI 网关的性能和使用情况。',totalCalls:'API 调用总数',activeKeys:'活跃 API 密钥',avgLatency:'平均延迟',totalCost:'本月总费用',vsLastWeek:'相比上周',vsLastMonth:'相比上月',usageTrend:'API 调用趋势 (7天)',modelDist:'模型分布',recentActivity:'最近活动',pgTitle:'模型体验',pgDesc:'并排测试和比较不同模型。',pgChat:'对话界面',pgPlaceholder:'输入您的消息...',pgSend:'发送',pgRsp:'这是来自 {model} 的模拟响应。您好！我是一款 AI 助手。您输入了：「{input}」。',anTitle:'使用分析',anDesc:'深入了解 API 使用模式和性能。',anHourly:'每小时 API 调用量',anPeak:'峰值 RPM',anAvg:'平均 RPM',anErr:'错误率',anP95:'P95 延迟',akTitle:'API 密钥',akDesc:'管理访问 AI 网关的 API 密钥。',akList:'您的 API 密钥',akCreate:'创建密钥',akCreateT:'创建 API 密钥',mgTitle:'模型网关',mgDesc:'配置模型路由、回退和提供商设置。',mgRoute:'路由配置',ccTitle:'费用中心',ccDesc:'追踪和优化跨所有提供商的 AI 支出。',ccMon:'月度支出',ccDay:'日均',ccPer1k:'每1K Token 成本',ccSaved:'节省（相比直连）',ccByProv:'按提供商分费用',seTitle:'设置',seDesc:'管理账户和平台偏好。',seLang:'语言',seIL:'界面语言',seILD:'更改控制台的显示语言。',sePrefs:'偏好设置',seRN:'速率限制通知',seRND:'在接近速率限制时收到通知。',seAF:'自动回退',seAFD:'在失败时自动回退到备选模型。',seDL:'调试日志',seDLD:'启用详细的请求/响应日志。',tTime:'时间',tModel:'模型',tTokens:'Token 数',tStatus:'状态',tLatency:'延迟',tName:'名称',tKey:'API 密钥',tProvider:'提供商',tRL:'速率限制',tPrio:'优先级',tWeight:'权重',tFallback:'回退',tCalls:'调用次数',tCost:'费用',tShare:'占比',fName:'密钥名称',fNamePH:'例如：生产服务器',fProv:'提供商',fRL:'速率限制 (RPM)',fKey:'API 密钥',fKeyPH:'sk-...',fGen:'生成',fKeyHint:'输入您的提供商 API 密钥或生成网关密钥。',cSave:'保存',cCancel:'取消',cDel:'删除',cRev:'显示',cHide:'隐藏',tkC:'API 密钥创建成功',tkD:'API 密钥已删除',tkMS:'路由配置已保存',bActive:'活跃',bInactive:'未激活',bSuccess:'成功',bError:'错误'},
+en:{logoText:'Global Compute Cloud',navMT:'MAIN',navDB:'Dashboard',navPG:'Playground',navAN:'Analytics',navMGT:'MANAGE',navAK:'API Keys',navMG:'Model Gateway',navCC:'Cost Center',navSY:'SYSTEM',navSE:'Settings',logoutText:'Sign Out',dashTitle:'Overview',dashDesc:'Monitor your AI gateway performance and usage.',totalCalls:'Total API Calls',activeKeys:'Active API Keys',avgLatency:'Avg Latency',totalCost:'Total Cost (MTD)',vsLastWeek:'vs last week',vsLastMonth:'vs last month',usageTrend:'API Calls Trend (7 Days)',modelDist:'Model Distribution',recentActivity:'Recent Activity',pgTitle:'Model Playground',pgDesc:'Test and compare different models side by side.',pgChat:'Chat Interface',pgPlaceholder:'Type your message...',pgSend:'Send',pgRsp:'This is a simulated response from {model}. Hello! I am an AI assistant. You typed: "{input}".',anTitle:'Usage Analytics',anDesc:'Deep insights into your API usage patterns.',anHourly:'Hourly API Call Volume',anPeak:'Peak RPM',anAvg:'Avg RPM',anErr:'Error Rate',anP95:'P95 Latency',akTitle:'API Keys',akDesc:'Manage API keys for accessing the AI Gateway.',akList:'Your API Keys',akCreate:'Create Key',akCreateT:'Create API Key',mgTitle:'Model Gateway',mgDesc:'Configure model routing, fallbacks, and provider settings.',mgRoute:'Routing Configuration',ccTitle:'Cost Center',ccDesc:'Track and optimize your AI spending.',ccMon:'Monthly Spend',ccDay:'Daily Avg',ccPer1k:'Cost / 1K Tokens',ccSaved:'Saved (vs Direct)',ccByProv:'Cost by Provider',seTitle:'Settings',seDesc:'Manage your account and platform preferences.',seLang:'Language',seIL:'Interface Language',seILD:'Change the display language of the console.',sePrefs:'Preferences',seRN:'Rate Limit Notifications',seRND:'Get notified when approaching rate limits.',seAF:'Auto Fallback',seAFD:'Automatically fallback to alternative models on failure.',seDL:'Debug Logging',seDLD:'Enable detailed request/response logging.',tTime:'Time',tModel:'Model',tTokens:'Tokens',tStatus:'Status',tLatency:'Latency',tName:'Name',tKey:'API Key',tProvider:'Provider',tRL:'Rate Limit',tPrio:'Priority',tWeight:'Weight',tFallback:'Fallback',tCalls:'Calls',tCost:'Cost',tShare:'Share',fName:'Key Name',fNamePH:'e.g. Production Server',fProv:'Provider',fRL:'Rate Limit (RPM)',fKey:'API Key',fKeyPH:'sk-...',fGen:'Generate',fKeyHint:'Enter your provider API key or generate a gateway key.',cSave:'Save',cCancel:'Cancel',cDel:'Delete',cRev:'Reveal',cHide:'Hide',tkC:'API key created',tkD:'API key deleted',tkMS:'Routing configuration saved',bActive:'Active',bInactive:'Inactive',bSuccess:'Success',bError:'Error'}};
+function t(k){return T[L][k]||k;}
+function switchLang(l){L=l;var bs=document.querySelectorAll('.lang-btn');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('active',bs[i].dataset.lang===l);var seLang=document.getElementById('seLang');if(seLang)seLang.value=l;updateSidebar();nav(curr);}
+function showToast(k){var e=document.getElementById('toast');e.textContent=t(k)||k;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2500);}
+function updateSidebar(){
+var ids=['navDB','navPG','navAN','navMT','navMGT','navAK','navMG','navCC','navSY','navSE','logoutBtn'];
+for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.textContent=t(ids[i]);}
+
+document.getElementById('logoT').textContent=t('logoText');}
+function nav(p){curr=p;var ns=document.querySelectorAll('.nav-item');for(var i=0;i<ns.length;i++)ns[i].classList.toggle('active',ns[i].dataset.page===p);var bc=document.getElementById('breadcrumb');if(bc)bc.innerHTML='<span>'+t('nav'+{dashboard:'DB',playground:'PG',analytics:'AN',apikeys:'AK',models:'MG',costs:'CC',settings:'SE'}[p])+'</span>';var r='';if(p==='dashboard')r=rd();else if(p==='playground')r=rp();else if(p==='analytics')r=ra();else if(p==='apikeys')r=rk();else if(p==='models')r=rm();else if(p==='costs')r=rc();else if(p==='settings')r=rs();document.getElementById('content').innerHTML=r;if(p==='dashboard')setTimeout(ch,80);if(p==='analytics')setTimeout(ch2,80);if(p==='playground')setTimeout(function(){var ci=document.getElementById('chatInput');if(ci)ci.addEventListener('keypress',function(e){if(e.key==='Enter')sendMsg();});},100);}
+function bd(s){var c=s==='active'||s==='success'?'green':s==='error'?'red':'orange';return '<span class="badge badge-'+c+'"><span class="badge-dot"></span>'+t('b'+s.charAt(0).toUpperCase()+s.slice(1))+'</span>';}
+function ch(){var days=L==='zh'?['一','二','三','四','五','六','日']:['M','T','W','T','F','S','S'];var data=[152340,198450,176230,210560,245890,198760,102333];var mv=Math.max.apply(null,data);var c1=document.getElementById('barChart');if(c1)c1.innerHTML=data.map(function(v,i){var pct=(v/mv*95).toFixed(0);return '<div class="bar-wrapper"><div class="bar-value">'+v.toLocaleString()+'</div><div class="bar" style="height:'+pct+'%"></div><div class="bar-label">'+days[i]+'</div></div>';}).join('');var dd=[{l:'GPT-4o',v:45,c:'#3b82f6'},{l:'Claude',v:25,c:'#8b5cf6'},{l:'Gemini',v:15,c:'#10b981'},{l:'DeepSeek',v:10,c:'#f59e0b'},{l:'Qwen',v:5,c:'#ef4444'}];var tt=dd.reduce(function(s,d){return s+d.v;},0);var circ=2*Math.PI*48;var off=0;var c2=document.getElementById('dChart');if(c2){var ps=dd.map(function(d){var dash=d.v/tt*circ;var s=off;off+=dash;return '<circle cx="70" cy="70" r="48" fill="none" stroke="'+d.c+'" stroke-width="14" stroke-dasharray="'+dash+' '+(circ-dash)+'" stroke-dashoffset="'+(-s)+'"/>';}).join('');c2.innerHTML='<svg viewBox="0 0 140 140">'+ps+'</svg>';}var c3=document.getElementById('dLeg');if(c3)c3.innerHTML=dd.map(function(d){return '<div class="donut-legend-item"><div class="donut-legend-dot" style="background:'+d.c+'"></div>'+d.l+' <span style="color:var(--tx1);font-weight:500;margin-left:auto">'+(d.v/tt*100).toFixed(1)+'%</span></div>';}).join('');}
+function ch2(){var hr=['00:00','02:00','04:00','06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00'];var d2=[23400,12500,8700,15600,45200,78300,89200,84500,72300,65200,48900,35600];var mv2=Math.max.apply(null,d2);var c4=document.getElementById('hourlyChart');if(c4)c4.innerHTML=d2.map(function(v,i){var pct=(v/mv2*95).toFixed(0);return '<div class="bar-wrapper"><div class="bar-value">'+v.toLocaleString()+'</div><div class="bar" style="height:'+pct+'%"></div><div class="bar-label">'+hr[i]+'</div></div>';}).join('');}
+function rd(){var h='<h1 class="page-title">'+t('dashTitle')+'</h1><p class="page-desc">'+t('dashDesc')+'</p><div class="stats-grid">';h+='<div class="stat-card"><div class="stat-header"><span class="stat-label">'+t('totalCalls')+'</span><div class="stat-icon accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div><div class="stat-value">1,284,563</div><div class="stat-change up">+12.5% '+t('vsLastWeek')+'</div></div>';h+='<div class="stat-card"><div class="stat-header"><span class="stat-label">'+t('activeKeys')+'</span><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div></div><div class="stat-value">156</div><div class="stat-change up">+3.2% '+t('vsLastWeek')+'</div></div>';h+='<div class="stat-card"><div class="stat-header"><span class="stat-label">'+t('avgLatency')+'</span><div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div><div class="stat-value">342ms</div><div class="stat-change down">-8.1% '+t('vsLastWeek')+'</div></div>';h+='<div class="stat-card"><div class="stat-header"><span class="stat-label">'+t('totalCost')+'</span><div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div><div class="stat-value">$24,812</div><div class="stat-change up">+5.7% '+t('vsLastMonth')+'</div></div></div>';h+='<div class="charts-grid"><div class="chart-container"><div class="chart-title">'+t('usageTrend')+'</div><div class="bar-chart" id="barChart"></div></div><div class="chart-container"><div class="chart-title">'+t('modelDist')+'</div><div class="donut-row"><div class="donut" id="dChart"></div><div class="donut-legend" id="dLeg"></div></div></div></div>';h+='<div class="card" style="margin-top:16px"><div class="card-header"><div class="card-title">'+t('recentActivity')+'</div></div><table><thead><tr><th>'+t('tTime')+'</th><th>'+t('tModel')+'</th><th>'+t('tTokens')+'</th><th>'+t('tStatus')+'</th><th>'+t('tLatency')+'</th></tr></thead><tbody>';[{tm:'1 min ago',md:'GPT-4o',tk:'2,340',st:'success',lt:'245ms'},{tm:'3 min ago',md:'Claude 3.5 Sonnet',tk:'1,890',st:'success',lt:'312ms'},{tm:'5 min ago',md:'Gemini 2.0 Flash',tk:'890',st:'success',lt:'198ms'},{tm:'8 min ago',md:'GPT-4o Mini',tk:'4,520',st:'success',lt:'156ms'},{tm:'12 min ago',md:'DeepSeek V3',tk:'3,210',st:'error',lt:'-'}].forEach(function(l){h+='<tr><td>'+l.tm+'</td><td>'+l.md+'</td><td>'+l.tk+'</td><td>'+bd(l.st)+'</td><td>'+l.lt+'</td></tr>';});h+='</tbody></table></div>';return h;}
+function rp(){var h='<h1 class="page-title">'+t('pgTitle')+'</h1><p class="page-desc">'+t('pgDesc')+'</p><div class="card"><div class="card-header"><div class="card-title">'+t('pgChat')+'</div><div><select class="form-select" id="pgModel" style="width:180px"><option value="gpt-4o">GPT-4o</option><option value="gpt-4o-mini">GPT-4o Mini</option><option value="claude-3.5-sonnet">Claude 3.5 Sonnet</option><option value="gemini-2.0-flash">Gemini 2.0 Flash</option><option value="deepseek-v3">DeepSeek V3</option><option value="qwen3-235b">Qwen3 235B</option></select></div></div><div id="chatMsgs" style="height:400px;overflow-y:auto;padding:20px;background:var(--bg-primary)"></div><div style="padding:12px 20px;border-top:1px solid var(--bor);display:flex;gap:8px"><input class="form-input" id="chatInput" placeholder="'+t('pgPlaceholder')+'" style="flex:1"><button class="btn btn-primary" onclick="sendMsg()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'+t('pgSend')+'</button></div></div>';return h;}
+function sendMsg(){var inp=document.getElementById('chatInput');var msg=inp.value.trim();if(!msg)return;var ct=document.getElementById('chatMsgs');var m=document.getElementById('pgModel').value;ct.innerHTML+='<div style="margin-bottom:12px;text-align:right"><div style="display:inline-block;background:var(--acc);color:#fff;padding:8px 14px;border-radius:12px 12px 0 12px;max-width:70%;font-size:13px">'+msg+'</div></div>';var rsp=t('pgRsp').replace('{model}',m).replace('{input}',msg).replace(/\n/g,'<br>');setTimeout(function(){ct.innerHTML+='<div style="margin-bottom:12px"><div style="display:inline-block;background:var(--bg-tertiary);color:var(--tx1);padding:8px 14px;border-radius:12px 12px 12px 0;max-width:70%;font-size:13px">'+rsp+'</div></div>';ct.scrollTop=ct.scrollHeight;},500);inp.value='';ct.scrollTop=ct.scrollHeight;}
+function ra(){var h='<h1 class="page-title">'+t('anTitle')+'</h1><p class="page-desc">'+t('anDesc')+'</p><div class="card" style="padding:20px"><div class="chart-title" style="margin-bottom:16px">'+t('anHourly')+'</div><div class="bar-chart" id="hourlyChart"></div></div><div class="stats-grid" style="margin-top:16px"><div class="info-item"><div class="info-label">'+t('anPeak')+'</div><div class="info-value">8,420</div></div><div class="info-item"><div class="info-label">'+t('anAvg')+'</div><div class="info-value">4,210</div></div><div class="info-item"><div class="info-label">'+t('anErr')+'</div><div class="info-value">1.2%</div></div><div class="info-item"><div class="info-label">'+t('anP95')+'</div><div class="info-value">768ms</div></div></div>';return h;}
+var keys=[{id:1,name:'Production Server',key:'gw-sk-prod-8x7K...mP2q',provider:'OpenAI',rate:'5,000 RPM',active:true},{id:2,name:'Dev Environment',key:'gw-sk-dev-3a9M...kR4w',provider:'Anthropic',rate:'1,000 RPM',active:true},{id:3,name:'Mobile App',key:'gw-sk-app-6c2N...jT8v',provider:'Google AI',rate:'500 RPM',active:true},{id:4,name:'Legacy System',key:'gw-sk-leg-1b5P...hS9x',provider:'OpenAI',rate:'100 RPM',active:false}];var revealed={};
+function rk(){var h='<h1 class="page-title">'+t('akTitle')+'</h1><p class="page-desc">'+t('akDesc')+'</p><div class="card"><div class="card-header"><div class="card-title">'+t('akList')+'</div><button class="btn btn-primary" onclick="openAK()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'+t('akCreate')+'</button></div><table><thead><tr><th>'+t('tName')+'</th><th>'+t('tKey')+'</th><th>'+t('tProvider')+'</th><th>'+t('tRL')+'</th><th>'+t('tStatus')+'</th><th></th></tr></thead><tbody>';keys.forEach(function(k){var mk=revealed[k.id]?k.key:k.key.substring(0,12)+'..........';h+='<tr><td>'+k.name+'</td><td><span class="code-block" style="padding:4px 8px;font-size:12px">'+mk+'</span></td><td>'+k.provider+'</td><td>'+k.rate+'</td><td>'+bd(k.active?'active':'inactive')+'</td><td style="display:flex;gap:4px"><button class="btn btn-secondary btn-sm" onclick="togRev('+k.id+')" style="font-size:11.5px">'+(revealed[k.id]?t('cHide'):t('cRev'))+'</button><button class="btn btn-danger btn-sm" onclick="delKey('+k.id+')" style="font-size:11.5px">'+t('cDel')+'</button></td></tr>';});h+='</tbody></table></div>';return h;}
+function togRev(id){revealed[id]=!revealed[id];nav('apikeys');}
+function openAK(){var m='<div class="modal-header"><div class="modal-title">'+t('akCreateT')+'</div><button class="modal-close" onclick="clM()">&times;</button></div><div class="modal-body"><div class="form-group"><label class="form-label">'+t('fName')+'</label><input class="form-input" id="akName" placeholder="'+t('fNamePH')+'"></div><div class="form-row"><div class="form-group"><label class="form-label">'+t('fProv')+'</label><select class="form-select" id="akProv"><option>OpenAI</option><option>Anthropic</option><option>Google AI</option><option>DeepSeek</option><option>Alibaba (Qwen)</option></select></div><div class="form-group"><label class="form-label">'+t('fRL')+'</label><select class="form-select" id="akRate"><option>100</option><option>500</option><option>1,000</option><option>5,000</option><option>Unlimited</option></select></div></div><div class="form-group"><label class="form-label">'+t('fKey')+'</label><div style="display:flex;gap:8px"><input class="form-input" id="akKey" placeholder="'+t('fKeyPH')+'" style="flex:1"><button class="btn btn-secondary" onclick="genKey()">'+t('fGen')+'</button></div><div class="form-hint">'+t('fKeyHint')+'</div></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="clM()">'+t('cCancel')+'</button><button class="btn btn-primary" onclick="saveKey()">'+t('cSave')+'</button></div>';document.getElementById('modalBox').innerHTML=m;document.getElementById('modalOverlay').classList.add('active');}
+function genKey(){var cs='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';var k='gw-sk-'+Array.from({length:4},function(){return Array.from({length:4},function(){return cs[Math.floor(Math.random()*cs.length)];}).join('');}).join('-');document.getElementById('akKey').value=k;}
+function saveKey(){var n=document.getElementById('akName').value||'New Key';var p=document.getElementById('akProv').value;var rl=document.getElementById('akRate').value;var k=document.getElementById('akKey').value||'gw-sk-'+Math.random().toString(36).substring(2,14);keys.push({id:Date.now(),name:n,key:k,provider:p,rate:rl,active:true});clM();nav('apikeys');showToast('tkC');}
+function delKey(id){keys=keys.filter(function(k){return k.id!==id;});nav('apikeys');showToast('tkD');}
+function rm(){var h='<h1 class="page-title">'+t('mgTitle')+'</h1><p class="page-desc">'+t('mgDesc')+'</p><div class="card"><div class="card-header"><div class="card-title">'+t('mgRoute')+'</div><button class="btn btn-primary" onclick="showToast(\x27tkMS\x27)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'+t('cSave')+'</button></div><table><thead><tr><th>'+t('tModel')+'</th><th>'+t('tProvider')+'</th><th>'+t('tPrio')+'</th><th>'+t('tWeight')+'</th><th>'+t('tFallback')+'</th><th>'+t('tStatus')+'</th></tr></thead><tbody>';[{m:'GPT-4o',p:'OpenAI',pr:1,w:50,f:'Claude 3.5 Sonnet',a:true},{m:'GPT-4o Mini',p:'OpenAI',pr:2,w:30,f:'Gemini 2.0 Flash',a:true},{m:'Claude 3.5 Sonnet',p:'Anthropic',pr:1,w:50,f:'GPT-4o',a:true},{m:'Claude 3 Opus',p:'Anthropic',pr:2,w:30,f:'GPT-4o',a:false},{m:'Gemini 2.0 Flash',p:'Google AI',pr:1,w:60,f:'GPT-4o Mini',a:true},{m:'DeepSeek V3',p:'DeepSeek',pr:1,w:70,f:'GPT-4o',a:true},{m:'Qwen3 235B',p:'Alibaba',pr:1,w:40,f:'DeepSeek V3',a:true}].forEach(function(m){h+='<tr><td>'+m.m+'</td><td>'+m.p+'</td><td>'+m.pr+'</td><td>'+m.w+'%</td><td>'+m.f+'</td><td>'+bd(m.a?'active':'inactive')+'</td></tr>';});h+='</tbody></table></div>';return h;}
+function rc(){var h='<h1 class="page-title">'+t('ccTitle')+'</h1><p class="page-desc">'+t('ccDesc')+'</p><div class="stats-grid"><div class="info-item"><div class="info-label">'+t('ccMon')+'</div><div class="info-value">$24,812</div></div><div class="info-item"><div class="info-label">'+t('ccDay')+'</div><div class="info-value">$827</div></div><div class="info-item"><div class="info-label">'+t('ccPer1k')+'</div><div class="info-value">$0.019</div></div><div class="info-item"><div class="info-label">'+t('ccSaved')+'</div><div class="info-value">$5,203</div></div></div><div class="card"><div class="card-header"><div class="card-title">'+t('ccByProv')+'</div></div><table><thead><tr><th>'+t('tProvider')+'</th><th>'+t('tCalls')+'</th><th>'+t('tTokens')+'</th><th>'+t('tCost')+'</th><th>'+t('tShare')+'</th></tr></thead><tbody>';[{p:'OpenAI',c:'456,230',tk:'234M',cs:'$10,450',sh:'42.1%'},{p:'Anthropic',c:'312,890',tk:'156M',cs:'$7,230',sh:'29.2%'},{p:'Google AI',c:'234,560',tk:'98M',cs:'$3,892',sh:'15.7%'},{p:'DeepSeek',c:'189,400',tk:'67M',cs:'$2,340',sh:'9.4%'},{p:'Alibaba',c:'91,483',tk:'34M',cs:'$900',sh:'3.6%'}].forEach(function(c){h+='<tr><td>'+c.p+'</td><td>'+c.c+'</td><td>'+c.tk+'</td><td>'+c.cs+'</td><td>'+c.sh+'</td></tr>';});h+='</tbody></table></div>';return h;}
+function rs(){var h='<h1 class="page-title">'+t('seTitle')+'</h1><p class="page-desc">'+t('seDesc')+'</p><div class="card" style="padding:20px"><div class="settings-section"><div class="settings-section-title">'+t('seLang')+'</div><div class="setting-row"><div class="setting-info"><h4>'+t('seIL')+'</h4><p>'+t('seILD')+'</p></div><select class="form-select" style="width:160px" onchange="switchLang(this.value)" id="seLang"><option value="zh">中文 (Chinese)</option><option value="en">English</option></select></div></div><div class="settings-section"><div class="settings-section-title">'+t('sePrefs')+'</div><div class="setting-row"><div class="setting-info"><h4>'+t('seRN')+'</h4><p>'+t('seRND')+'</p></div><button class="toggle on"></button></div><div class="setting-row"><div class="setting-info"><h4>'+t('seAF')+'</h4><p>'+t('seAFD')+'</p></div><button class="toggle on"></button></div><div class="setting-row"><div class="setting-info"><h4>'+t('seDL')+'</h4><p>'+t('seDLD')+'</p></div><button class="toggle"></button></div></div></div>';return h;}
+function clM(){document.getElementById('modalOverlay').classList.remove('active');}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)clM();});
+updateSidebar();nav('dashboard');
+</script>
+</body>
+</html>

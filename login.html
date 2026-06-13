@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寰球算力云 / Global Compute Cloud - Sign In</title>
+    <script>
+        var currentLang = 'zh';
+        var translations = {
+            zh: {
+                logoText: '寰球算力云', 
+                subTitle: '统一 AI 算力平台',
+                emailLabel: '邮箱地址', 
+                passwordLabel: '密码', signInBtn: '登录', 
+                rememberLabel: '记住我',
+                forgotLink: '忘记密码？', 
+                orText: '或使用以下方式登录',
+                noAccount: '还没有账户？', 
+                signupLink: '免费试用',
+                errEmail: '请输入邮箱地址', 
+                errPassword: '请输入密码',
+                errCredentials: '邮箱或密码错误，请重试。',
+                successRedirect: '登录成功，正在跳转...'
+            },
+            en: { logoText:'Global Compute Cloud', subTitle:'Your unified AI compute platform', emailLabel:'Email', passwordLabel:'Password', signInBtn:'Sign In', rememberLabel:'Remember me', forgotLink:'Forgot password?', orText:'or continue with', noAccount:"Don't have an account?", signupLink:'Start free trial', errEmail:'Please enter your email', errPassword:'Please enter your password', errCredentials:'Invalid email or password. Please try again.', successRedirect:'Login successful, redirecting...' }
+        };
+        function switchLang(lang) { currentLang=lang; var b=document.querySelectorAll(".lang-btn"); for(var i=0;i<b.length;i++)b[i].classList.toggle("active",b[i].dataset.lang===lang); var t=translations[lang]; document.getElementById("logoTxt").textContent=t.logoText; document.getElementById("subTitle").textContent=t.subTitle; document.getElementById("emailLabel").textContent=t.emailLabel; document.getElementById("passLabel").textContent=t.passwordLabel; document.getElementById("signInBtn").textContent=t.signInBtn; document.getElementById("rememberLabel").textContent=t.rememberLabel; document.getElementById("forgotLink").textContent=t.forgotLink; document.getElementById("orText").textContent=t.orText; document.getElementById("noAccount").textContent=t.noAccount; document.getElementById("signupLink").textContent=t.signupLink; }
+        function handleLogin(){ var t=translations[currentLang]; var email=document.getElementById("email").value.trim(); var password=document.getElementById("password").value.trim(); var errorMsg=document.getElementById("errorMsg"); errorMsg.className="error-msg"; if(!email){errorMsg.textContent=t.errEmail;errorMsg.classList.add("show");return;} if(!password){errorMsg.textContent=t.errPassword;errorMsg.classList.add("show");return;} if(password.length>=3){errorMsg.classList.remove("show");var s="color:var(--green);background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2)"; errorMsg.setAttribute("style",s); errorMsg.textContent=t.successRedirect; errorMsg.classList.add("show");setTimeout(function(){window.location.href="index.html"},800);}else{var e="color:var(--red);background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2)";errorMsg.setAttribute("style",e);errorMsg.textContent=t.errCredentials;errorMsg.classList.add("show");}}
+        function handleSocialLogin(p){var t=translations[currentLang];var errorMsg=document.getElementById("errorMsg");var s="color:var(--green);background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2)";errorMsg.setAttribute("style",s);errorMsg.textContent=t.successRedirect;errorMsg.classList.add("show");setTimeout(function(){window.location.href="index.html"},800);}
+        document.addEventListener("keydown",function(e){if(e.key==="Enter")handleLogin();});
+    </script>
+<style>
+    :root { --bg-primary:#0c0d10;--bg-secondary:#13151a;--bg-tertiary:#1a1d25;--bg-card:#181b23;--bg-hover:#1e2230;--border:#252830;--text-primary:#e5e7eb;--text-secondary:#9ca3af;--text-muted:#6b7280;--accent:#3b82f6;--accent-hover:#2563eb;--green:#10b981;--red:#ef4444;--radius:6px;--radius-lg:10px; }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;display:flex;align-items:center;justify-content:center;line-height:1.5;-webkit-font-smoothing:antialiased;}
+    .login-container{width:420px;max-width:94vw;}
+    .login-header{text-align:center;margin-bottom:32px;}
+    .login-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+    .logo-icon{width:40px;height:40px;background:var(--accent);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;}
+    .logo-text{font-weight:600;font-size:20px;letter-spacing:-0.3px;}
+    .login-subtitle{color:var(--text-muted);font-size:13px;}
+    .login-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;}
+    .form-group{margin-bottom:20px;}
+    .form-label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.3px;}
+    .form-input{width:100%;padding:10px 14px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-primary);font-size:14px;font-family:inherit;transition:border-color 0.15s;}
+    .form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,0.15);}
+    .form-input::placeholder{color:var(--text-muted);}
+    .form-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+    .checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer;}
+    .checkbox-row input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer;}
+    .forgot-link{font-size:13px;color:var(--accent);text-decoration:none;transition:color 0.15s;}
+    .forgot-link:hover{color:var(--accent-hover);text-decoration:underline;}
+    .btn{width:100%;padding:11px 16px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s;}
+    .btn-primary{background:var(--accent);color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--text-muted);font-size:12px;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+    .social-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .btn-social{padding:9px 12px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s;font-family:inherit;}
+    .btn-social:hover{background:var(--bg-hover);color:var(--text-primary);}
+    .btn-social svg{width:16px;height:16px;}
+    .signup-row{text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted);}
+    .signup-row a{color:var(--accent);text-decoration:none;font-weight:500;}
+    .signup-row a:hover{text-decoration:underline;}
+    .lang-switch{display:flex;background:var(--bg-tertiary);border-radius:var(--radius);padding:2px;border:1px solid var(--border);position:fixed;top:20px;right:20px;z-index:10;}
+    .lang-btn{padding:5px 12px;font-size:12.5px;border:none;background:none;color:var(--text-secondary);border-radius:4px;cursor:pointer;font-weight:500;transition:all 0.15s;}
+    .lang-btn.active{background:var(--accent);color:#fff;}
+    .error-msg{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--red);padding:10px 14px;border-radius:var(--radius);font-size:13px;margin-bottom:16px;display:none;}
+    .error-msg.show{display:block;}
+
+        canvas#bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-spot {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, rgba(59,130,246,0.02) 30%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease-out, top 0.3s ease-out;
+        }
+        .login-container, .login-header, .login-card { position: relative; z-index: 1; }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="glow-spot"></div>
+<div class="lang-switch">
+    <button class="lang-btn active" data-lang="zh" onclick="switchLang('zh')">中文</button>
+    <button class="lang-btn" data-lang="en" onclick="switchLang('en')">English</button>
+</div>
+<div class="login-container">
+    <div class="login-header">
+        <div class="login-logo">
+            <div class="logo-icon">AI</div>
+            <div class="logo-text" id="logoTxt">Global Compute Cloud</div>
+        </div>
+        <div class="login-subtitle" id="subTitle">Your unified AI compute platform</div>
+    </div>
+    <div class="login-card">
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="form-group">
+            <label class="form-label" id="emailLabel">Email</label>
+            <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="passLabel">Password</label>
+            <input class="form-input" type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="form-row">
+            <label class="checkbox-row">
+                <input type="checkbox" id="remember">
+                <span id="rememberLabel">Remember me</span>
+            </label>
+            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary" onclick="handleLogin()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span id="signInBtn">Sign In</span>
+        </button>
+        <div class="divider"><span id="orText">or continue with</span></div>
+        <div class="social-btns">
+            <button class="btn-social" onclick="handleSocialLogin('github')">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+            </button>
+            <button class="btn-social" onclick="handleSocialLogin('google')">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+            </button>
+        </div>
+    </div>
+    <div class="signup-row">
+        <span id="noAccount">Don't have an account?</span>
+        <a href="#" id="signupLink">Start free trial</a>
+    </div>
+</div>
+<script>switchLang('zh');
+        // Particle connection background
+        var canvas = document.getElementById("bgCanvas");
+        var ctx = canvas.getContext("2d");
+        var particles = [];
+        var particleCount = 60;
+        var mouseX = -1000, mouseY = -1000;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        var Particle = (function() {
+            function Particle() {
+                this.reset();
+            }
+            Particle.prototype.reset = function() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 1.5 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            };
+            Particle.prototype.update = function() {
+                // Slight attraction to mouse
+                var dx = mouseX - this.x;
+                var dy = mouseY - this.y;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200 && dist > 1) {
+                    var force = (200 - dist) / 20000;
+                    this.vx += dx * force;
+                    this.vy += dy * force;
+                }
+                this.vx *= 0.99;
+                this.vy *= 0.99;
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < -20 || this.x > canvas.width + 20 || this.y < -20 || this.y > canvas.height + 20) {
+                    this.reset();
+                    if (Math.random() > 0.5) { this.x = Math.random() > 0.5 ? -10 : canvas.width + 10; }
+                    else { this.y = Math.random() > 0.5 ? -10 : canvas.height + 10; }
+                }
+            };
+            return Particle;
+        })();
+
+        for (var i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Draw connections
+            for (var i = 0; i < particles.length; i++) {
+                for (var j = i + 1; j < particles.length; j++) {
+                    var dx = particles[i].x - particles[j].x;
+                    var dy = particles[i].y - particles[j].y;
+                    var dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        var alpha = (1 - dist / 120) * 0.3;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = "rgba(59,130,246," + alpha + ")";
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            // Draw particles
+            for (var k = 0; k < particles.length; k++) {
+                var p = particles[k];
+                p.update();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(59,130,246," + p.opacity + ")";
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // Mouse tracking for glow spot
+        var glow = document.querySelector(".glow-spot");
+        document.addEventListener("mousemove", function(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+        });
+        document.addEventListener("mouseleave", function() {
+            mouseX = -1000;
+            mouseY = -1000;
+            glow.style.left = "-300px";
+            glow.style.top = "-300px";
+        });
+
+</script>
+</body>
+</html>
+
