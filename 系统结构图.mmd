@@ -1,0 +1,98 @@
+flowchart TB
+    subgraph Client["用户与运营入口"]
+        CNUser["国内企业客户 / 开发者"]
+        SGUser["海外企业客户 / 开发者"]
+        Admin["运营 / 合规 / 风控 / 财务后台"]
+    end
+
+    subgraph Access["接入层"]
+        CNGateway["海南 API Gateway<br/>鉴权 / 限流 / 签名 / Trace"]
+        SGGateway["新加坡 API Gateway<br/>鉴权 / 限流 / 签名 / Trace"]
+        AdminWeb["管理后台 Web"]
+    end
+
+    subgraph Core["核心业务服务层"]
+        Tenant["租户与权限服务"]
+        KYC["KYC / 客户认证服务"]
+        Model["模型管理服务"]
+        Dispatch["Token 智能调度服务"]
+        Compliance["合规审核服务"]
+        Risk["风控与 AML 服务"]
+        Metering["Token 计量服务"]
+        Billing["账单计费服务"]
+        Settlement["跨境结算服务"]
+        Audit["审计与存证服务"]
+    end
+
+    subgraph AI["AI 模型与算力适配层"]
+        Tokenizer["Tokenizer 适配器"]
+        Safety["内容安全 / Prompt 安全"]
+        DomesticAdapter["国产模型适配器"]
+        OverseasAdapter["海外模型适配器"]
+        ComputeAdapter["算力资源适配器"]
+    end
+
+    subgraph Data["数据与中间件层"]
+        DB["业务数据库<br/>SQL Server / PostgreSQL"]
+        Redis["Redis 缓存 / 限流 / 额度"]
+        MQ["Kafka / RabbitMQ<br/>异步事件"]
+        Search["ES / ClickHouse<br/>日志与分析"]
+        ObjectStore["MinIO / S3<br/>材料与附件"]
+        KMS["KMS / Vault<br/>密钥管理"]
+    end
+
+    subgraph External["外部集成"]
+        FTBank["海南 FT 账户 / 银行接口"]
+        PaySG["新加坡收款 / 分账账户"]
+        KycAml["第三方 KYC / AML"]
+        Evidence["可信存证 / 联盟链"]
+        ModelProvider["模型供应商 / 算力池"]
+    end
+
+    CNUser --> CNGateway
+    SGUser --> SGGateway
+    Admin --> AdminWeb
+    AdminWeb --> CNGateway
+    AdminWeb --> SGGateway
+
+    CNGateway --> Tenant
+    SGGateway --> Tenant
+    Tenant --> KYC
+    CNGateway --> Dispatch
+    SGGateway --> Dispatch
+    Dispatch --> Compliance
+    Dispatch --> Risk
+    Dispatch --> Model
+    Dispatch --> Tokenizer
+    Dispatch --> Safety
+    Dispatch --> DomesticAdapter
+    Dispatch --> OverseasAdapter
+    Dispatch --> ComputeAdapter
+
+    DomesticAdapter --> ModelProvider
+    OverseasAdapter --> ModelProvider
+    ComputeAdapter --> ModelProvider
+
+    Dispatch --> Metering
+    Metering --> Billing
+    Billing --> Settlement
+    Compliance --> Audit
+    Risk --> Audit
+    Settlement --> Audit
+
+    Tenant --> DB
+    KYC --> DB
+    Model --> DB
+    Dispatch --> Redis
+    Metering --> MQ
+    Billing --> MQ
+    Audit --> Search
+    KYC --> ObjectStore
+    Settlement --> KMS
+
+    Settlement --> FTBank
+    Settlement --> PaySG
+    KYC --> KycAml
+    Risk --> KycAml
+    Audit --> Evidence
+

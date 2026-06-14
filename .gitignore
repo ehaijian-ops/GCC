@@ -1,6 +1,9 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+.venv/
+venv/
 
 # Temporary files
 *~
@@ -17,3 +20,23 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Browser profiles
+.chrome-diagram-profile/
+.edge-diagram-profile/
+
+# Temp generated files
+styled_structure_tmp.png
+styled_structure_tmp.svg
+tmp_gulangyu_images/
+
+# SQL Server Express installer (download from Microsoft directly)
+SQLEXPR_x64_CHS/
+
+# Server-mssql specific
+server-mssql/.venv/
+server-mssql/__pycache__/
+server-mssql/runtime/
+server-mssql/volumes/
+server-mssql/flagged/
+server-mssql/localtest/

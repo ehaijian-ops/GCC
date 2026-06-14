@@ -1,0 +1,10 @@
+venv
+runtime
+volumes
+flagged
+localtest
+.idea
+.env
+.DS_Store
+Thumbs.db
+**/__pycache__

@@ -1,0 +1,60 @@
+flowchart LR
+    subgraph InternetCN["境内访问区"]
+        CNClient["国内客户 / 开发者"]
+        CNAdmin["国内运营人员"]
+    end
+
+    subgraph WestCompute["西部算力网络"]
+        WestPool["东数西算算力池<br/>训练 / 推理 / 批处理"]
+    end
+
+    subgraph Hainan["海南生产区 Prod-CN"]
+        CNWAF["WAF / DDoS / CDN"]
+        CNLb["负载均衡 SLB"]
+        CNDMZ["DMZ 接入子网<br/>API Gateway / Bastion"]
+        CNK8S["业务 K8s 集群<br/>调度 / 合规 / 计量 / 账单"]
+        CNData["数据子网<br/>DB / Redis / MQ / ObjectStore"]
+        CNObs["运维监控子网<br/>Prometheus / Logs / Trace"]
+        CNFirewall["跨境防火墙<br/>DLP / 合规网关"]
+        FT["银行专线<br/>海南 FT 账户"]
+    end
+
+    subgraph CrossBorder["跨境传输域"]
+        PrivateLine["海南 ↔ 新加坡<br/>专属国际加密专线<br/>IPSec / 国密 / 专线 SLA"]
+    end
+
+    subgraph Singapore["新加坡生产区 Prod-SG"]
+        SGFirewall["跨境防火墙<br/>DLP / 属地风控网关"]
+        SGWAF["WAF / DDoS / CDN"]
+        SGLb["负载均衡 SLB"]
+        SGDMZ["DMZ 接入子网<br/>API Gateway / Bastion"]
+        SGK8S["业务 K8s 集群<br/>海外接入 / 风控 / 模型适配"]
+        SGData["数据子网<br/>DB / Redis / MQ / ObjectStore"]
+        SGObs["运维监控子网<br/>Prometheus / Logs / Trace"]
+        PayAccount["银行 / 支付专线<br/>新加坡收款与分账账户"]
+    end
+
+    subgraph InternetSG["境外访问区"]
+        SGClient["海外客户 / 开发者"]
+        ThirdParty["KYC / AML / 模型供应商"]
+    end
+
+    CNClient --> CNWAF --> CNLb --> CNDMZ --> CNK8S
+    CNAdmin --> CNWAF
+    CNK8S <--> CNData
+    CNK8S --> CNObs
+    CNK8S <--> WestPool
+    CNK8S <--> FT
+
+    CNK8S --> CNFirewall
+    CNFirewall <--> PrivateLine
+    PrivateLine <--> SGFirewall
+    SGFirewall --> SGK8S
+
+    SGClient --> SGWAF --> SGLb --> SGDMZ --> SGK8S
+    SGK8S <--> SGData
+    SGK8S --> SGObs
+    SGK8S <--> PayAccount
+    SGK8S <--> ThirdParty
+
+    CNFirewall -. "专线异常：跨境请求 fail-close，不切公网" .- SGFirewall

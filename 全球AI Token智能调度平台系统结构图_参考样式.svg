@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1060" viewBox="0 0 2048 1060">
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#5b6f80" flood-opacity="0.24"/>
+  </filter>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; dominant-baseline: auto; }
+  .shadow-card { filter: url(#shadow); }
+</style>
+
+<rect x="0" y="0" width="2048" height="1060" fill="#ffffff" stroke="none" stroke-width="1" />
+<rect x="43" y="44" width="171" height="96" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="226" y="44" width="1778" height="96" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="53" y="54" width="151" height="76" fill="#0e82e8" stroke="none" stroke-width="1" />
+<text text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700"><tspan x="128" y="101.0">应用层</tspan></text>
+<rect x="43" y="154" width="171" height="68" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="226" y="154" width="1778" height="68" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="53" y="164" width="151" height="50" fill="#0e82e8" stroke="none" stroke-width="1" />
+<text text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700"><tspan x="128" y="198.0">网络层</tspan></text>
+<rect x="43" y="236" width="171" height="96" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="226" y="236" width="1778" height="96" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="53" y="246" width="151" height="76" fill="#0e82e8" stroke="none" stroke-width="1" />
+<text text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700"><tspan x="128" y="293.0">服务层</tspan></text>
+<rect x="43" y="346" width="171" height="514" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="226" y="346" width="1778" height="514" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="53" y="356" width="151" height="494" fill="#0e82e8" stroke="none" stroke-width="1" />
+<text text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700"><tspan x="128" y="612.0">业务层</tspan></text>
+<rect x="43" y="876" width="171" height="140" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="226" y="876" width="1778" height="140" fill="none" stroke="#1688ff" stroke-width="2" stroke-dasharray="8 6" />
+<rect x="53" y="886" width="151" height="120" fill="#0e82e8" stroke="none" stroke-width="1" />
+<text text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700"><tspan x="128" y="955.0">支撑层</tspan></text>
+<rect x="238" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="341.5" y="101.0">企业控制台</tspan></text>
+<rect x="458" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="561.5" y="101.0">开发者门户</tspan></text>
+<rect x="678" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="781.5" y="101.0">运营管理后台</tspan></text>
+<rect x="898" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1001.5" y="101.0">合规审核后台</tspan></text>
+<rect x="1118" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1221.5" y="101.0">财务结算后台</tspan></text>
+<rect x="1338" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1441.5" y="101.0">开放API</tspan></text>
+<rect x="1558" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1661.5" y="101.0">新加坡门户</tspan></text>
+<rect x="1778" y="56" width="207" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1881.5" y="101.0">第三方系统</tspan></text>
+<text text-anchor="middle" font-size="24" fill="#333333" font-weight="500"><tspan x="1115" y="194">DNS解析、CDN分发、WAF/DDoS、负载均衡、API动态限流网关、服务熔断限流、跨境加密专线、专线状态检测</tspan></text>
+<rect x="505" y="248" width="430" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="720.0" y="279">服务集群</tspan></text>
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="720.0" y="307">网关集群|业务服务集群|AI适配集群|消息集群</tspan></text>
+<rect x="1082" y="248" width="650" height="72" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700"><tspan x="1407.0" y="279">基础服务</tspan></text>
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="1407.0" y="307">租户服务|文件服务|定时服务|认证服务|存证服务|配置服务</tspan></text>
+<rect x="242" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="343.0" y="410">客户接入模块</tspan></text>
+<rect x="263" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="465">企业注册</tspan></text>
+<rect x="263" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="530">API Key</tspan></text>
+<rect x="263" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="595">权限角色</tspan></text>
+<rect x="263" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="660">额度管理</tspan></text>
+<rect x="263" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="725">调用日志</tspan></text>
+<rect x="263" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="343.0" y="790">......</tspan></text>
+<rect x="457" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="558.0" y="410">模型资源模块</tspan></text>
+<rect x="478" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="465">模型上架</tspan></text>
+<rect x="478" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="530">版本管理</tspan></text>
+<rect x="478" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="595">端点健康</tspan></text>
+<rect x="478" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="660">算力池管理</tspan></text>
+<rect x="478" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="725">模型标签</tspan></text>
+<rect x="478" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="558.0" y="790">......</tspan></text>
+<rect x="672" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="773.0" y="410">Token调度模块</tspan></text>
+<rect x="693" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="465">场景识别</tspan></text>
+<rect x="693" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="530">路由策略</tspan></text>
+<rect x="693" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="587">成本/时延</tspan><tspan x="773.0" dy="1.2em">权重</tspan></text>
+<rect x="693" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="660">专线校验</tspan></text>
+<rect x="693" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="725">失败降级</tspan></text>
+<rect x="693" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="773.0" y="790">......</tspan></text>
+<rect x="887" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="988.0" y="410">合规审核模块</tspan></text>
+<rect x="908" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="465">数据分级</tspan></text>
+<rect x="908" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="530">出境终审</tspan></text>
+<rect x="908" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="595">入境校验</tspan></text>
+<rect x="908" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="660">结果脱敏</tspan></text>
+<rect x="908" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="725">审核工单</tspan></text>
+<rect x="908" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="988.0" y="790">......</tspan></text>
+<rect x="1102" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="1203.0" y="410">风控AML模块</tspan></text>
+<rect x="1123" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="465">KYC审核</tspan></text>
+<rect x="1123" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="530">黑白名单</tspan></text>
+<rect x="1123" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="595">交易监测</tspan></text>
+<rect x="1123" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="660">风险事件</tspan></text>
+<rect x="1123" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="725">人工处置</tspan></text>
+<rect x="1123" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1203.0" y="790">......</tspan></text>
+<rect x="1317" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="1418.0" y="410">计量账单模块</tspan></text>
+<rect x="1338" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="465">Token估算</tspan></text>
+<rect x="1338" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="530">用量明细</tspan></text>
+<rect x="1338" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="595">价格策略</tspan></text>
+<rect x="1338" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="660">账单生成</tspan></text>
+<rect x="1338" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="725">对账导出</tspan></text>
+<rect x="1338" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1418.0" y="790">......</tspan></text>
+<rect x="1532" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="1633.0" y="410">跨境结算模块</tspan></text>
+<rect x="1553" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="465">FT账户</tspan></text>
+<rect x="1553" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="530">新加坡账户</tspan></text>
+<rect x="1553" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="595">购汇结汇</tspan></text>
+<rect x="1553" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="660">清算批次</tspan></text>
+<rect x="1553" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="725">银行流水</tspan></text>
+<rect x="1553" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1633.0" y="790">......</tspan></text>
+<rect x="1747" y="362" width="202" height="474" fill="#24b5d8" stroke="none" stroke-width="1" rx="6" ry="6" class="shadow-card" />
+<text text-anchor="middle" font-size="23" fill="#ffffff" font-weight="700"><tspan x="1848.0" y="410">审计运维模块</tspan></text>
+<rect x="1768" y="434" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="465">链路追踪</tspan></text>
+<rect x="1768" y="499" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="530">链上存证</tspan></text>
+<rect x="1768" y="564" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="595">监控告警</tspan></text>
+<rect x="1768" y="629" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="660">SLA报表</tspan></text>
+<rect x="1768" y="694" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="725">操作审计</tspan></text>
+<rect x="1768" y="759" width="160" height="51" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="7" ry="7" />
+<text text-anchor="middle" font-size="23" fill="#222222" font-weight="500"><tspan x="1848.0" y="790">......</tspan></text>
+
+<g fill="none" stroke="#2f86ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M305,956 C294,931 322,906 345,921" />
+  <path d="M342,919 C352,894 393,900 399,930" />
+  <path d="M398,930 C427,932 430,971 400,974" />
+  <path d="M306,956 C292,973 314,981 330,974" />
+  <circle cx="350" cy="946" r="30" />
+</g>
+<text text-anchor="start" font-size="22" fill="#222222" font-weight="500"><tspan x="496" y="954">公有云、私有云、混合云、K8s集群</tspan></text>
+
+<g fill="none" stroke="#2f86ff" stroke-width="5" stroke-linejoin="round">
+  <rect x="685" y="911" width="70" height="26" rx="4" />
+  <rect x="685" y="952" width="70" height="26" rx="4" />
+  <line x1="720" y1="937" x2="720" y2="952" />
+  <line x1="720" y1="894" x2="720" y2="911" />
+  <line x1="720" y1="978" x2="720" y2="996" />
+  <circle cx="720" cy="891" r="5" fill="#2f86ff" />
+  <circle cx="720" cy="999" r="5" fill="#2f86ff" />
+</g>
+<text text-anchor="start" font-size="22" fill="#222222" font-weight="500"><tspan x="876" y="954">SQL Server、Redis、MQ、对象存储</tspan></text>
+
+<g fill="none" stroke="#2f86ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="1084" y="911" width="72" height="52" rx="8" />
+  <path d="M1102,944 L1116,930 L1128,942 L1142,924" />
+  <line x1="1108" y1="963" x2="1100" y2="981" />
+  <line x1="1132" y1="963" x2="1140" y2="981" />
+  <line x1="1094" y1="981" x2="1146" y2="981" />
+</g>
+<text text-anchor="start" font-size="22" fill="#222222" font-weight="500"><tspan x="1276" y="954">自动化运维监控、日志追踪</tspan></text>
+
+<g fill="none" stroke="#2f86ff" stroke-width="5" stroke-linejoin="round">
+  <path d="M1490,898 L1532,916 C1528,964 1510,988 1490,1001 C1470,988 1452,964 1448,916 Z" />
+  <path d="M1472,947 L1486,961 L1512,930" stroke-linecap="round" />
+</g>
+<text text-anchor="start" font-size="22" fill="#222222" font-weight="500"><tspan x="1646" y="954">KMS/Vault、数据加密、MFA</tspan></text>
+
+<g fill="none" stroke="#2f86ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1765,941 C1740,916 1775,881 1800,906 L1812,918" />
+  <path d="M1855,951 C1880,976 1845,1011 1820,986 L1808,974" />
+  <path d="M1798,964 L1828,934" />
+  <circle cx="1746" cy="922" r="7" />
+  <circle cx="1874" cy="970" r="7" />
+</g>
+<text text-anchor="start" font-size="22" fill="#222222" font-weight="500"><tspan x="1958" y="954">东数西算、FT账户、新加坡节点</tspan></text>
+</svg>

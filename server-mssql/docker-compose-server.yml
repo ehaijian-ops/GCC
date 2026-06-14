@@ -1,0 +1,13 @@
+services:
+  api_server:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+
+    env_file:
+      - .env
+
+    ports:
+      - "${DEPLOY_PORT}:${DEPLOY_PORT}"
+
+    command: python start.py
